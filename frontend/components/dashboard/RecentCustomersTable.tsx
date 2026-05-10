@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Eye, Pencil } from "lucide-react";
+import { RecentCustomerDeleteButton } from "@/components/dashboard/RecentCustomerDeleteButton";
 import { Badge } from "@/components/ui/badge";
 import {
   Card,
@@ -86,6 +87,10 @@ export function RecentCustomersTable({
                           <Pencil className="h-3.5 w-3.5" />
                           Edit
                         </Link>
+                        <RecentCustomerDeleteButton
+                          customerId={c.id}
+                          customerName={c.name}
+                        />
                       </div>
                     </td>
                   </tr>

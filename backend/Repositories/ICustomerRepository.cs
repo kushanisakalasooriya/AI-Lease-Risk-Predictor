@@ -13,4 +13,5 @@ public interface ICustomerRepository
     Task<int> CountByLevelAsync(string level, CancellationToken ct = default);
     Task<int> CountAsync(CancellationToken ct = default);
     Task<decimal> AverageRiskPercentageAsync(CancellationToken ct = default);
+    Task<bool> DeleteAsync(int id, CancellationToken ct = default);
 }

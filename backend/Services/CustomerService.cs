@@ -83,6 +83,9 @@ public class CustomerService : ICustomerService
         return list.Select(ToSummary).ToList();
     }
 
+    public Task<bool> DeleteAsync(int id, CancellationToken ct = default) =>
+        _repo.DeleteAsync(id, ct);
+
     public async Task<RiskAnalysisDto?> GetRiskAnalysisAsync(int id, CancellationToken ct = default)
     {
         var c = await _repo.GetByIdAsync(id, ct);

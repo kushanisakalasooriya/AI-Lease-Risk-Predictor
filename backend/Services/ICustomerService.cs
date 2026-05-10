@@ -9,4 +9,5 @@ public interface ICustomerService
     Task<CustomerDetailDto?> GetAsync(int id, CancellationToken ct = default);
     Task<IReadOnlyList<CustomerSummaryDto>> ListAsync(CancellationToken ct = default);
     Task<RiskAnalysisDto?> GetRiskAnalysisAsync(int id, CancellationToken ct = default);
+    Task<bool> DeleteAsync(int id, CancellationToken ct = default);
 }

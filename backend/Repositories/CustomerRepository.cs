@@ -55,4 +55,13 @@ public class CustomerRepository : ICustomerRepository
         if (!await _db.Customers.AnyAsync(ct)) return 0m;
         return await _db.Customers.AverageAsync(c => c.RiskPercentage, ct);
     }
+
+    public async Task<bool> DeleteAsync(int id, CancellationToken ct = default)
+    {
+        var customer = await _db.Customers.FindAsync(new object[] { id }, ct);
+        if (customer is null) return false;
+        _db.Customers.Remove(customer);
+        await _db.SaveChangesAsync(ct);
+        return true;
+    }
 }

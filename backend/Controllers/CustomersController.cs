@@ -49,4 +49,11 @@ public class CustomersController : ControllerBase
         var updated = await _service.UpdateAsync(id, dto, ct);
         return updated is null ? NotFound() : Ok(updated);
     }
+
+    [HttpDelete("{id:int}")]
+    public async Task<IActionResult> Delete(int id, CancellationToken ct)
+    {
+        var deleted = await _service.DeleteAsync(id, ct);
+        return deleted ? NoContent() : NotFound();
+    }
 }

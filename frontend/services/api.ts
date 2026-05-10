@@ -56,6 +56,9 @@ export const api = {
   getCustomer: (id: number) =>
     request<CustomerDetail>(`/api/customers/${id}`),
 
+  deleteCustomer: (id: number) =>
+    request<void>(`/api/customers/${id}`, { method: "DELETE" }),
+
   getRiskAnalysis: (id: number) =>
     request<RiskAnalysis>(`/api/risk-analysis/${id}`),
 
